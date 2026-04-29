@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Filter Recommendation Matrix | TownWaterCheck.com</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --dark-blue:   #004f80;
+    --strongly:    #1a6b35;
+    --recommend:   #7cb97c;
+    --reserv:      #ffc107;
+    --none:        #e0e8f0;
+    --bg:          #f5faff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Sans 3', sans-serif; background: var(--bg); color: #1a2a3a; font-size: 0.93rem; }
+
+  header { background: var(--dark-blue); color: #fff; padding: 1.25rem 2rem; }
+  header h1 { font-family: 'Montserrat', sans-serif; font-size: 1.2rem; font-weight: 800; margin-bottom: 0.2rem; }
+  header p  { font-size: 0.85rem; opacity: 0.85; }
+
+  .legend {
+    display: flex; gap: 1.5rem; flex-wrap: wrap;
+    padding: 0.9rem 2rem;
+    background: #fff; border-bottom: 1px solid #cde;
+    font-size: 0.82rem;
+  }
+  .legend-item { display: flex; align-items: center; gap: 0.4rem; }
+  .swatch { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+  .sw-strongly  { background: var(--strongly); }
+  .sw-recommend { background: var(--recommend); }
+  .sw-reserv    { background: var(--reserv); }
+  .sw-none      { background: var(--none); border: 1px solid #b0c0d0; }
+
+  .note {
+    margin: 0.9rem 2rem 0;
+    padding: 0.6rem 1rem;
+    background: #fff8e1; border-left: 3px solid var(--reserv);
+    font-size: 0.82rem; color: #5a3e00; border-radius: 0 4px 4px 0;
+  }
+
+  .table-wrap { overflow-x: auto; padding: 1rem 2rem 3rem; }
+
+  table { border-collapse: collapse; width: 100%; min-width: 620px; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.07); }
+
+  thead tr { background: var(--dark-blue); color: #fff; }
+  thead th { font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 700; padding: 0.7rem 1rem; text-align: left; white-space: nowrap; }
+  thead th:first-child { width: 38%; }
+
+  tbody tr { border-bottom: 1px solid #deeaf5; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: #f0f8ff; }
+
+  .group-header td {
+    background: #e4eef8;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--dark-blue);
+    padding: 0.45rem 1rem;
+    border-top: 2px solid #b3d0e8;
+  }
+
+  td { padding: 0.55rem 1rem; vertical-align: middle; }
+  td:first-child { font-size: 0.88rem; color: #1a2a3a; }
+
+  .badge {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.7rem; font-weight: 700;
+    border-radius: 5px; padding: 0.25rem 0.6rem;
+    white-space: nowrap; width: 100%; text-align: center;
+  }
+  .b-strongly  { background: var(--strongly);  color: #fff; }
+  .b-recommend { background: var(--recommend); color: #fff; }
+  .b-reserv    { background: var(--reserv);    color: #000; }
+  .b-none      { background: var(--none);      color: #7a8a9a; font-style: italic; }
+
+  .dagger { color: var(--dark-blue); font-size: 0.8rem; }
+  .footnote { padding: 0.5rem 2rem 1rem; font-size: 0.8rem; color: #4a6a8a; }
+
+  @media print {
+    header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .badge { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .group-header td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Filter Recommendation Matrix — Proposed</h1>
+  <p>Recommendation level per scenario × filter type. For review and approval before implementation.</p>
+</header>
+
+<div class="legend">
+  <div class="legend-item"><div class="swatch sw-strongly"></div> <strong>Strongly Recommended</strong> — best choice for this profile</div>
+  <div class="legend-item"><div class="swatch sw-recommend"></div> <strong>Recommended</strong> — solid option, minor tradeoffs</div>
+  <div class="legend-item"><div class="swatch sw-reserv"></div> <strong>Rec. with Reservations</strong> — works with caveats, or last resort</div>
+  <div class="legend-item"><div class="swatch sw-none"></div> <strong>Not shown</strong> — not applicable at this step</div>
+</div>
+
+<div class="note">
+  † Fluoridated community + RO = Recommend (not Strongly) — fluoride loss is a real caveat worth flagging to the visitor.
+</div>
+
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Scenario</th>
+      <th>Reverse Osmosis (RO)</th>
+      <th>Under-Sink – Targeted</th>
+      <th>Pitcher</th>
+    </tr>
+  </thead>
+  <tbody>
+
+    <!-- PFAS -->
+    <tr class="group-header"><td colspan="4">PFAS ("Forever Chemicals")</td></tr>
+    <tr>
+      <td>PFAS exceeded EPA limit</td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-reserv">Rec. with Reservations</span></td>
+    </tr>
+    <tr>
+      <td>PFAS exceeded + Lead exceeded</td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-recommend">Recommended</span></td>
+      <td><span class="badge b-reserv">Rec. with Reservations</span></td>
+    </tr>
+    <tr>
+      <td>PFAS detected + Lead exceeded</td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-recommend">Recommended</span></td>
+      <td><span class="badge b-reserv">Rec. with Reservations</span></td>
+    </tr>
+    <tr>
+      <td>PFAS detected + Lead detected</td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-recommend">Recommended</span></td>
+    </tr>
+    <tr>
+      <td>PFAS detected — fluoridated community <span class="dagger">†</span></td>
+      <td><span class="badge b-recommend">Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+    </tr>
+    <tr>
+      <td>PFAS detected (below EPA limit)</td>
+      <td><span class="badge b-recommend">Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+    </tr>
+
+    <!-- LEAD -->
+    <tr class="group-header"><td colspan="4">Lead</td></tr>
+    <tr>
+      <td>Lead exceeded only</td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+    </tr>
+    <tr>
+      <td>Lead exceeded + PFAS detected</td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-recommend">Recommended</span></td>
+    </tr>
+    <tr>
+      <td>Lead detected — fluoridated community <span class="dagger">†</span></td>
+      <td><span class="badge b-recommend">Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+    </tr>
+    <tr>
+      <td>Lead detected (below limit)</td>
+      <td><span class="badge b-recommend">Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+    </tr>
+
+    <!-- ARSENIC -->
+    <tr class="group-header"><td colspan="4">Arsenic</td></tr>
+    <tr>
+      <td>Lead + Arsenic both detected</td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-reserv">Rec. with Reservations</span></td>
+    </tr>
+    <tr>
+      <td>Arsenic exceeded (no other contaminants)</td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-reserv">Rec. with Reservations</span></td>
+    </tr>
+    <tr>
+      <td>Arsenic exceeded + other contaminants</td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-recommend">Recommended</span></td>
+      <td><span class="badge b-reserv">Rec. with Reservations</span></td>
+    </tr>
+    <tr>
+      <td>Arsenic detected (below limit)</td>
+      <td><span class="badge b-recommend">Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-reserv">Rec. with Reservations</span></td>
+    </tr>
+
+    <!-- HEAVY METALS -->
+    <tr class="group-header"><td colspan="4">Other Heavy Metals</td></tr>
+    <tr>
+      <td>Chromium-6 exceeded</td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-recommend">Recommended</span></td>
+      <td><span class="badge b-reserv">Rec. with Reservations</span></td>
+    </tr>
+    <tr>
+      <td>Chromium-6 detected (below limit)</td>
+      <td><span class="badge b-recommend">Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-reserv">Rec. with Reservations</span></td>
+    </tr>
+    <tr>
+      <td>Mercury / Cadmium detected</td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-recommend">Recommended</span></td>
+    </tr>
+
+    <!-- NITRATES / RADIOACTIVE -->
+    <tr class="group-header"><td colspan="4">Nitrates &amp; Radioactive Contaminants</td></tr>
+    <tr>
+      <td>Nitrates exceeded EPA limit</td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-reserv">Rec. with Reservations</span></td>
+      <td><span class="badge b-reserv">Rec. with Reservations</span></td>
+    </tr>
+    <tr>
+      <td>Radioactive contaminants exceeded</td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-reserv">Rec. with Reservations</span></td>
+      <td><span class="badge b-reserv">Rec. with Reservations</span></td>
+    </tr>
+    <tr>
+      <td>Radioactive contaminants detected (below limit)</td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-reserv">Rec. with Reservations</span></td>
+      <td><span class="badge b-reserv">Rec. with Reservations</span></td>
+    </tr>
+
+    <!-- BIOLOGICAL / DISINFECTION -->
+    <tr class="group-header"><td colspan="4">Biological &amp; Disinfection</td></tr>
+    <tr>
+      <td>Biological contamination detected</td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-recommend">Recommended</span></td>
+    </tr>
+    <tr>
+      <td>Chloramine or high disinfection byproducts</td>
+      <td><span class="badge b-recommend">Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-recommend">Recommended</span></td>
+    </tr>
+    <tr>
+      <td>Standard chlorine / minor byproducts</td>
+      <td><span class="badge b-recommend">Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+    </tr>
+
+    <!-- CLEAN -->
+    <tr class="group-header"><td colspan="4">Clean / Minor Concerns</td></tr>
+    <tr>
+      <td>Minor concerns — all below 50% of limits</td>
+      <td><span class="badge b-reserv">Rec. with Reservations</span></td>
+      <td><span class="badge b-recommend">Recommended</span> <span style="font-size:0.72rem;color:#4a6a8a;display:block;margin-top:2px;">for those preferring under-sink convenience</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+    </tr>
+    <tr>
+      <td>Clean profile — filter optional</td>
+      <td><span class="badge b-reserv">Rec. with Reservations</span></td>
+      <td><span class="badge b-recommend">Recommended</span> <span style="font-size:0.72rem;color:#4a6a8a;display:block;margin-top:2px;">for those preferring under-sink convenience</span></td>
+      <td><span class="badge b-strongly">Strongly Recommended</span></td>
+    </tr>
+
+  </tbody>
+</table>
+</div>
+
+<div class="footnote">
+  † RO removes ~85–92% of fluoride. Standard remineralization cartridges do not restore it. In fluoridated communities, Under-Sink – Targeted (which preserves fluoride) is preferred unless the contaminant profile specifically demands RO.
+</div>
+
+</body>
+</html>

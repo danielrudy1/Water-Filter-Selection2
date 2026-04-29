@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Blurb Review — Filter Selector Card Text</title>
+<style>
+:root{--dark-blue:#004f80;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',sans-serif;font-size:0.9rem;background:#f5faff;color:#1a2a3a;line-height:1.6;}
+h1{font-size:1.2rem;font-weight:800;color:var(--dark-blue);padding:1.5rem 2rem 0.2rem;}
+.note{padding:0 2rem 1.5rem;font-size:0.82rem;color:#4a6a8a;}
+.scenario{background:#fff;border:1px solid #cde;border-radius:8px;margin:0 1.5rem 1.5rem;overflow:hidden;}
+.scenario-title{background:var(--dark-blue);color:#fff;font-weight:700;font-size:0.8rem;letter-spacing:0.04em;text-transform:uppercase;padding:0.5rem 1rem;}
+.blurbs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;}
+.blurb-col{padding:0.75rem 1rem;border-right:1px solid #e0eef8;}
+.blurb-col:last-child{border-right:none;}
+.filter-label{font-size:0.7rem;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;margin-bottom:0.3rem;}
+.filter-label.pitcher{color:#1a6b35;}
+.filter-label.undersink{color:#1a6b35;}
+.filter-label.ro{color:#b08000;}
+.level{display:inline-block;font-size:0.68rem;font-weight:700;border-radius:3px;padding:0.1rem 0.45rem;margin-bottom:0.4rem;color:#fff;}
+.level.strongly{background:#1a6b35;}
+.level.recommend{background:#7cb97c;}
+.level.reservations{background:#ffc107;color:#000;}
+.blurb-text{font-size:0.82rem;color:#2a3a4a;}
+@media(max-width:700px){.blurbs{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<h1>Filter Selector — Card Blurb Review</h1>
+<p class="note">25 scenarios × 3 filter types. These are the ~25-word blurbs that appear on the filter selector cards when a visitor arrives from a municipality report. Internal review only.</p>
+
+<div class="scenario">
+  <div class="scenario-title">1. PFAS Exceeded</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level reservations">Rec. with Reservations</span></div>
+      <div class="blurb-text">PFAS in your water exceeds 2024 EPA limits. You need an NSF/ANSI 473-certified pitcher specifically — most standard pitchers do not remove PFAS.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">PFAS exceeds EPA limits. NSF/ANSI 473-certified under-sink removes PFAS while preserving fluoride — use if RO installation is not feasible.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">PFAS in your water exceeds 2024 EPA limits. RO removes over 95% of PFAS compounds. Requires remineralization and UV stages.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">2. PFAS Exceeded + Lead Exceeded</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level reservations">Rec. with Reservations</span></div>
+      <div class="blurb-text">Both PFAS and lead exceed EPA limits. Very few pitchers carry both NSF/ANSI 473 + 53 certifications — Under-Sink – Targeted or RO is far more reliable.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">Both PFAS and lead exceed limits. Requires dual NSF/ANSI 473 + 53 certification on the same unit — verify both claims at nsf.org.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Both PFAS and lead exceed EPA limits. RO addresses both comprehensively. Remineralization and UV stages are required.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">3. PFAS Detected + Lead Exceeded</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level reservations">Rec. with Reservations</span></div>
+      <div class="blurb-text">Lead above 5 ppb and PFAS detected. Dual-certified pitcher (NSF/ANSI 53 + 473) is the minimum — consider upgrading to Under-Sink – Targeted.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">Lead above 5 ppb and PFAS detected. Requires dual NSF/ANSI 53 + 473 certification — verify both claims on the same unit at nsf.org.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Lead above 5 ppb and PFAS detected. RO handles both effectively. Remineralization stage required.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">4. PFAS Detected + Lead Detected</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">PFAS and lead both detected below limits. Look for a pitcher certified for both NSF/ANSI 473 (PFAS) and NSF/ANSI 53 (lead).</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Both PFAS and lead detected. Dual NSF/ANSI 473 + 53 certification required. Preserves fluoride — a key advantage over RO.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Both PFAS and lead detected. RO removes both comprehensively. Under-Sink – Targeted also a strong option that preserves fluoride.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">5. PFAS Detected — Fluoridated Community</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">PFAS detected, water is fluoridated. An NSF/ANSI 473-certified pitcher removes PFAS and — unlike RO — preserves the fluoride in your water.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">PFAS detected, water is fluoridated. Under-sink NSF/ANSI 473 is the preferred choice — removes PFAS while preserving your water's beneficial fluoride.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">PFAS detected and your water is fluoridated. RO removes fluoride too — consult your dentist about supplementation if you choose this option.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">6. PFAS Detected (below EPA limit)</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">PFAS detected below EPA limits. An NSF/ANSI 473-certified pitcher is appropriate — standard carbon pitchers are not tested for PFAS.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">PFAS detected below EPA limits. NSF/ANSI 473-certified under-sink provides solid precautionary protection while preserving fluoride.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">PFAS detected below EPA limits. RO removes over 95% of PFAS for complete peace of mind. Under-Sink – Targeted also a strong option.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">7. Lead Exceeded Only</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Lead above 5 ppb. Look for a pitcher with a specific NSF/ANSI 53 lead reduction claim — NSF/ANSI 42 alone does not cover lead.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Lead above 5 ppb. NSF/ANSI 53-certified under-sink provides reliable high-flow protection while preserving fluoride and beneficial minerals.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Lead above 5 ppb. RO removes lead completely — though Under-Sink – Targeted is often the preferred option for lead-only profiles.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">8. Lead Exceeded + PFAS Detected</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">Lead above 5 ppb and PFAS detected. Dual-certified pitcher (NSF/ANSI 53 + 473) required — upgrade to Under-Sink – Targeted if possible.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Lead above 5 ppb and PFAS detected. Requires dual NSF/ANSI 53 + 473 certification on the same unit — verify both at nsf.org.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Lead above 5 ppb and PFAS detected. RO handles both effectively. UV and remineralization stages are required.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">9. Lead Detected — Fluoridated Community</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Lead detected, water is fluoridated. NSF/ANSI 53 pitcher removes lead and — unlike RO — retains the beneficial fluoride in your water.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Lead detected, water is fluoridated. NSF/ANSI 53-certified under-sink removes lead while preserving your water's beneficial fluoride.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">Lead detected and your water is fluoridated. RO removes lead but also removes fluoride — Under-Sink – Targeted is often the better choice.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">10. Lead Detected (below limit)</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Lead detected at low levels. Look for NSF/ANSI 53 lead certification specifically — not all pitchers carry it. Verify the claim at nsf.org.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Lead detected at low levels. An NSF/ANSI 53-certified under-sink system provides reliable tap-level protection while preserving fluoride.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">Lead detected at low levels. RO is comprehensive but may exceed what's needed — Under-Sink – Targeted with NSF/ANSI 53 is often more proportional.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">11. Lead + Arsenic Both Detected</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level reservations">Rec. with Reservations</span></div>
+      <div class="blurb-text">Lead and arsenic both detected — a difficult combination for pitchers. Under-Sink – Targeted with dual media stages is far more appropriate.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Lead and arsenic both detected. Requires a system with both NSF/ANSI 53 certification and an activated alumina stage for arsenic removal.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Both lead and arsenic detected. RO removes both via the membrane. Remineralization stage required.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">12. Arsenic Exceeded (no other contaminants)</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level reservations">Rec. with Reservations</span></div>
+      <div class="blurb-text">Arsenic above 10 ppb — standard pitchers do not remove arsenic. Under-Sink – Targeted with activated alumina is far more effective.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Arsenic above 10 ppb. Requires specialized activated alumina media — standard carbon-block filters do not remove arsenic.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Arsenic above 10 ppb. RO removes it at over 95% efficiency. Bottled water is advisable as an interim measure during installation.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">13. Arsenic Exceeded + Other Contaminants</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level reservations">Rec. with Reservations</span></div>
+      <div class="blurb-text">Arsenic combined with other elevated contaminants — no pitcher reliably addresses this combination. Reverse Osmosis (RO) is strongly recommended.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">Arsenic plus other contaminants — a challenging profile. If RO is not feasible, search for a multi-stage system addressing each specific concern.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Arsenic combined with other elevated contaminants. RO is the most comprehensive solution for this complex multi-contaminant profile.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">14. Arsenic Detected (below limit)</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level reservations">Rec. with Reservations</span></div>
+      <div class="blurb-text">Arsenic detected — very few pitchers address it adequately. Under-Sink – Targeted with activated alumina is the recommended alternative to RO.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Arsenic detected below the limit. Requires activated alumina stage specifically — standard carbon-block filters do not remove arsenic.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">Arsenic detected at low levels. RO removes it comprehensively. Under-Sink – Targeted with activated alumina is a strong alternative.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">15. Chromium-6 Exceeded</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level reservations">Rec. with Reservations</span></div>
+      <div class="blurb-text">Chromium-6 elevated — standard carbon pitchers do not remove it. See Under-Sink – Targeted or Reverse Osmosis (RO) for appropriate solutions.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">Chromium-6 elevated. Requires specialized ion-exchange media — standard carbon-block under-sink filters do not remove chromium-6.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Chromium-6 above elevated levels. RO removes it at over 95% efficiency. Remineralization and UV stages are required.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">16. Chromium-6 Detected (below limit)</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level reservations">Rec. with Reservations</span></div>
+      <div class="blurb-text">Chromium-6 detected — carbon pitchers are insufficient. Under-Sink – Targeted with specific chromium-6 ion-exchange media is the more reliable option.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Chromium-6 detected. Standard carbon filters insufficient — look for an under-sink system with a specific Cr-6 ion-exchange claim at nsf.org.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">Chromium-6 detected at low levels. RO removes it reliably. Under-Sink – Targeted with specialized ion-exchange media is an alternative.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">17. Mercury / Cadmium Detected</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">Mercury or cadmium detected. Look for an NSF/ANSI 53 pitcher with specific heavy metals reduction claims — verify mercury and cadmium at nsf.org.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Heavy metals detected. Look for an NSF/ANSI 53-certified under-sink system with specific mercury and cadmium reduction claims verified at nsf.org.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Mercury or cadmium detected. RO removes multiple heavy metals simultaneously via the membrane. Remineralization stage required.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">18. Nitrates Exceeded EPA Limit</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level reservations">Rec. with Reservations</span></div>
+      <div class="blurb-text">Nitrates above 10 mg/L — standard pitchers do not remove nitrates. Use bottled water as an interim measure and prioritize RO installation.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level reservations">Rec. with Reservations</span></div>
+      <div class="blurb-text">Nitrates exceeded — standard carbon under-sink filters do not remove nitrates. Specialized anion-exchange resin is required; RO is more reliable.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Nitrates above 10 mg/L. RO is the most reliable residential removal method. Critical for households with infants under six months.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">19. Radioactive Contaminants Exceeded</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level reservations">Rec. with Reservations</span></div>
+      <div class="blurb-text">Radioactive contaminants exceeded — carbon pitchers do not remove them. Reverse Osmosis (RO) is the required solution for this water profile.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level reservations">Rec. with Reservations</span></div>
+      <div class="blurb-text">Radioactive contaminants exceeded. RO is strongly preferred — Under-Sink – Targeted with specific ion-exchange stages only if RO is not feasible.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Radioactive contaminants above EPA limits. RO removes radium and uranium effectively. Bottled water advisable as an interim measure.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">20. Radioactive Contaminants Detected (below limit)</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level reservations">Rec. with Reservations</span></div>
+      <div class="blurb-text">Radioactive contaminants detected. Specialized radiological pitchers using ionic adsorption technology exist — standard carbon pitchers do not work here.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">Radioactive contaminants detected below limits. Specialized ion-exchange or zeolite-based under-sink systems can meaningfully reduce radium and uranium.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Radioactive contaminants detected at low levels. RO provides the most reliable precautionary removal available for radium and uranium.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">21. Biological Contamination Detected</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">Biological contamination detected. A pitcher alone is insufficient — combine with a UV wand, or choose a LARQ PureVis auto-UV pitcher.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Biological contamination detected. Carbon filtration alone is insufficient — requires an under-sink system with an integrated UV disinfection stage.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Biological contamination detected. RO plus UV final stage provides the most comprehensive protection. Follow any active boil-water advisory.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">22. Chloramine or High Disinfection Byproducts</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">Chloramine or elevated disinfection byproducts. Look for a pitcher with catalytic carbon — standard activated carbon is less effective against chloramines.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Chloramine or elevated byproducts. Catalytic carbon under-sink breaks down chloramines more effectively than standard activated carbon systems.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">Chloramine or elevated disinfection byproducts. RO removes all DBPs — though catalytic carbon under-sink is often sufficient for this profile.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">23. Standard Chlorine / Minor Byproducts</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Standard chlorine with mild byproducts. Any quality NSF/ANSI 42 carbon pitcher improves taste and significantly reduces chlorine and disinfection byproducts.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Standard chlorine with mild byproducts. NSF/ANSI 42 + 53 certified carbon-block under-sink significantly reduces both chlorine and disinfection byproducts.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">Minor chlorine or byproduct concerns. RO is thorough but likely more than needed — a carbon pitcher or under-sink is usually sufficient.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">24. Minor Concerns — All Below 50% of Limits</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Minor concerns only. Any quality NSF/ANSI 42 carbon pitcher provides adequate protection. Drinking unfiltered tap water is also a reasonable choice.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">Minor concerns only. A standard NSF/ANSI 42 + 53 certified under-sink carbon filter provides solid general protection. Unfiltered tap also reasonable.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level reservations">Rec. with Reservations</span></div>
+      <div class="blurb-text">Minor concerns only. RO is comprehensive but likely more than needed — a pitcher is usually more proportional and cost-effective for this profile.</div>
+    </div>
+  </div>
+</div>
+
+<div class="scenario">
+  <div class="scenario-title">25. Clean Profile — Filter Optional</div>
+  <div class="blurbs">
+    <div class="blurb-col">
+      <div class="filter-label pitcher">Pitcher</div>
+      <div><span class="level strongly">Strongly Recommended</span></div>
+      <div class="blurb-text">Your water tested clean. A filter is optional — any NSF/ANSI 42 pitcher works for taste preference. Unfiltered tap water is a perfectly fine choice.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label undersink">Under-Sink – Targeted</div>
+      <div><span class="level recommend">Recommended</span></div>
+      <div class="blurb-text">Your water tested clean. An under-sink filter is optional — primarily for taste preference or peace of mind. Unfiltered tap water is also fine.</div>
+    </div>
+    <div class="blurb-col">
+      <div class="filter-label ro">Reverse Osmosis (RO)</div>
+      <div><span class="level reservations">Rec. with Reservations</span></div>
+      <div class="blurb-text">Your water tested clean. RO is optional for those who want complete peace of mind — a pitcher is more proportional for this water profile.</div>
+    </div>
+  </div>
+</div>
+
+<p style="text-align:center;padding:1.5rem;font-size:0.8rem;color:#888;">Internal review only — not for publication.</p>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pitcher Filter Buying Guide | TownWaterCheck.com</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dark-blue:   #004f80;
+      --medium-blue: #006FAC;
+      --light-blue:  #119DD9;
+      --green:       #2BB24B;
+      --bg-light:    #E8F6FD;
+      --text:        #1a2a3a;
+      --text-muted:  #4a6a8a;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Source Sans 3', sans-serif; font-size: 1rem; color: var(--text); background: #fff; line-height: 1.65; }
+    a { color: var(--medium-blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .site-nav { background: var(--dark-blue); padding: 0.75rem 2rem; display: flex; align-items: center; gap: 1.5rem; }
+    .site-nav img { height: 38px; }
+    .site-nav a { color: #fff; font-family: 'Montserrat', sans-serif; font-size: 0.85rem; font-weight: 600; }
+
+    .breadcrumb { padding: 0.6rem 2rem; font-size: 0.85rem; color: var(--text-muted); background: var(--bg-light); border-bottom: 1px solid #cce0ef; }
+    .breadcrumb a { color: var(--medium-blue); }
+
+    .page-hero { background: linear-gradient(135deg, var(--dark-blue) 0%, var(--medium-blue) 100%); color: #fff; padding: 2.5rem 1.5rem 2rem; text-align: center; }
+    .page-hero h1 { font-family: 'Montserrat', sans-serif; font-size: clamp(1.4rem,3.5vw,2.1rem); font-weight: 800; margin-bottom: 0.5rem; }
+    .page-hero p { font-size: 1rem; opacity: 0.9; max-width: 580px; margin: 0 auto; }
+
+    .content { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem 3rem; }
+
+    /* ── BUYING GUIDE PANEL ── */
+    .guide-panel {
+      border: 2px solid var(--green); border-radius: 12px;
+      margin-bottom: 2.5rem; overflow: hidden;
+    }
+    .guide-panel-header {
+      background: var(--green); color: #fff;
+      padding: 0.75rem 1.25rem;
+      font-family: 'Montserrat', sans-serif; font-size: 0.95rem; font-weight: 700;
+    }
+    .guide-panel-header .muni-label { font-weight: 400; opacity: 0.88; }
+    .guide-panel-body { padding: 1.25rem 1.5rem; }
+    .guide-headline { font-family: 'Montserrat', sans-serif; font-size: 1.05rem; font-weight: 700; color: var(--dark-blue); margin-bottom: 0.5rem; }
+
+    .guide-search-box {
+      background: #f0f8ff; border: 1.5px solid var(--light-blue);
+      border-radius: 8px; padding: 0.75rem 1rem; margin: 0.75rem 0;
+    }
+    .guide-search-label { font-size: 0.78rem; font-weight: 700; color: var(--medium-blue); letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 0.25rem; }
+    .guide-search-term { font-family: 'Montserrat', sans-serif; font-size: 0.97rem; font-weight: 600; color: #1a3a6a; }
+
+    .guide-what { font-size: 0.93rem; color: var(--text); margin: 0.75rem 0; line-height: 1.6; }
+
+    .guide-row { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.9rem; }
+    .guide-col { flex: 1 1 40%; }
+    .guide-col-label { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 0.3rem; }
+    .guide-col-val { font-size: 0.9rem; color: var(--text); }
+    .guide-avoid { color: #b00020; }
+
+    .guide-notes { margin-top: 1rem; padding-left: 1.1rem; }
+    .guide-notes li { font-size: 0.88rem; color: var(--text-muted); margin-bottom: 0.3rem; }
+
+    .guide-generic { font-size: 0.9rem; color: var(--text-muted); font-style: italic; }
+
+    /* ── SKETCH ── */
+    .sketch-wrap { text-align: center; margin-bottom: 2rem; }
+    .sketch-wrap img { max-height: 220px; border-radius: 10px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); }
+
+    /* ── SECTION INTRO ── */
+    .section-intro { background: var(--bg-light); border: 1px solid #b3d8ef; border-radius: 10px; padding: 1.2rem 1.5rem; margin-bottom: 2rem; font-size: 0.97rem; color: var(--dark-blue); }
+    .section-intro h2 { font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .section-intro ul { padding-left: 1.2rem; }
+    .section-intro li { margin-bottom: 0.25rem; }
+
+    .uv-callout { background: #fff8e1; border: 1.5px solid #f0c040; border-radius: 8px; padding: 1rem 1.3rem; margin-bottom: 2rem; font-size: 0.93rem; color: #5a3e00; }
+    .uv-callout strong { color: #7a5200; }
+
+    /* ── TIER TABLES ── */
+    .tier-block { margin-bottom: 2.5rem; }
+    .tier-header { display: flex; align-items: center; gap: 0.7rem; margin-bottom: 1rem; }
+    .tier-badge { font-family: 'Montserrat', sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.28rem 0.75rem; border-radius: 20px; }
+    .tier-premium { background: #fdf3dc; color: #7a4d00; border: 1.5px solid #d4a017; }
+    .tier-mid     { background: #e8f5ed; color: #1a6b35; border: 1.5px solid #2BB24B; }
+    .tier-budget  { background: #e8f0fb; color: #1a3a7a; border: 1.5px solid #6a9ad4; }
+    .tier-header h3 { font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 700; color: var(--dark-blue); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    thead tr { background: var(--dark-blue); color: #fff; }
+    thead th { font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 700; padding: 0.65rem 0.8rem; text-align: left; }
+    tbody tr { border-bottom: 1px solid #d5e8f5; }
+    tbody tr:nth-child(even) { background: #f5faff; }
+    tbody td { padding: 0.7rem 0.8rem; vertical-align: top; }
+    .cert-yes   { color: #1a7a35; font-weight: 700; }
+    .cert-no    { color: #b00020; font-weight: 700; }
+    .cert-check { color: #c07000; font-weight: 700; }
+    .product-name { font-weight: 600; color: var(--dark-blue); }
+    .product-note { font-size: 0.83rem; color: var(--text-muted); margin-top: 0.2rem; }
+    .verify-note { font-size: 0.8rem; color: #c07000; }
+    .price { white-space: nowrap; font-weight: 600; }
+    td.avail { font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
+
+    .nsf-disclaimer { background: var(--bg-light); border: 1px solid #b3d8ef; border-radius: 8px; padding: 1rem 1.3rem; font-size: 0.88rem; color: var(--dark-blue); margin-top: 2rem; }
+    .nsf-disclaimer a { font-weight: 600; }
+
+    footer { background: var(--dark-blue); color: rgba(255,255,255,0.75); text-align: center; font-size: 0.85rem; padding: 1.5rem 1rem; }
+    footer a { color: rgba(255,255,255,0.9); }
+
+    /* PRODUCT SECTIONS — hidden pending content readiness; remove this block to re-enable */
+    .section-intro, .uv-callout, .tier-block, .nsf-disclaimer { display: none; }
+
+    .other-filters { background: var(--bg-light); border-radius: 10px; padding: 1rem 1.5rem; margin-bottom: 2rem; font-size: 0.9rem; }
+    .other-filters strong { color: var(--dark-blue); }
+  </style>
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a href="/"><img src="../images/Logo-TWC.png" alt="TownWaterCheck.com" /></a>
+    <a href="/">Municipal Reports</a>
+    <a href="/optimal-water-filter">Water Filters</a>
+  </nav>
+
+  <div class="breadcrumb">
+    <a href="/optimal-water-filter">← All Filter Types</a> &nbsp;/&nbsp; Pitcher
+  </div>
+
+  <div class="page-hero">
+    <h1>Pitcher Filter</h1>
+    <p>Easiest solution — no installation. NSF-certified models go far beyond basic taste filters.</p>
+  </div>
+
+  <div class="content">
+
+    <!-- SCENARIO-SPECIFIC BUYING GUIDE (driven by URL params) -->
+    <div class="guide-panel" id="guide-panel">
+      <div class="guide-panel-header">
+        Your Pitcher Buying Guide
+        <span class="muni-label" id="guide-muni-label"></span>
+      </div>
+      <div class="guide-panel-body" id="guide-body">
+        <p class="guide-generic">Loading your personalized recommendations…</p>
+      </div>
+    </div>
+
+    <div class="sketch-wrap">
+      <img src="../images/pitcher-sketch.png" alt="Pitcher Filter" />
+    </div>
+
+    <div class="other-filters">
+      <strong>Also considering?</strong> &nbsp;
+      <a href="/optimal-water-filter/contaminant-matched/">Under-Sink – Targeted</a> &nbsp;|&nbsp;
+      <a href="/optimal-water-filter/reverse-osmosis/">Reverse Osmosis (RO)</a>
+    </div>
+
+    <div class="section-intro">
+      <h2>What makes a pitcher "high-performance"?</h2>
+      <p>Standard pitchers (NSF/ANSI 42 only) remove chlorine and improve taste — nothing more. High-performance pitchers carry NSF/ANSI 53 certification for specific health contaminants: lead, PFAS, or both. This is the certification that matters.</p>
+      <ul style="margin-top:0.6rem;">
+        <li><strong>NSF/ANSI 53 — Lead:</strong> independently verified lead reduction</li>
+        <li><strong>NSF/ANSI 473 — PFAS:</strong> independently verified reduction of PFOA, PFOS, and other PFAS</li>
+        <li><strong>NSF/ANSI 42:</strong> taste, odor, and chlorine reduction (baseline for all pitchers)</li>
+        <li><strong>NSF/ANSI 372:</strong> lead-free filter housing and components</li>
+      </ul>
+      <p style="margin-top:0.6rem; font-size:0.9rem; color:var(--text-muted);">
+        Pitchers retain beneficial fluoride, calcium, and magnesium — unlike RO systems.
+        No installation required. Filter cartridges replaced approximately every 2–3 months.
+      </p>
+    </div>
+
+    <div class="uv-callout">
+      <strong>UV Wand Upgrade — Recommended for All Pitcher Users</strong><br />
+      Pitcher filters remove protective chlorine from your tap water. Without chlorine, bacteria and mold can grow in the reservoir — especially in warm kitchens. A UV wand (~$35) disinfects the reservoir in 30–60 seconds.<br />
+      <span style="display:block; margin-top:0.5rem;">
+        <strong>Recommended:</strong> SteriPen Aqua UV (~$35–$45) &nbsp;|&nbsp; Germ Guardian UV Wand (~$25–$40)<br />
+        <strong>Premium alternative:</strong> LARQ PureVis Pitcher (~$130) — built-in auto UV-C, no wand needed
+      </span>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="tier-block">
+      <div class="tier-header">
+        <span class="tier-badge tier-premium">Premium Tier</span>
+        <h3>~$75–$130</h3>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:30%">Product</th>
+            <th>NSF 53 Lead</th>
+            <th>NSF 473 PFAS</th>
+            <th>NSF 42</th>
+            <th>NSF 372</th>
+            <th>Price</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="product-name">Clearly Filtered Pitcher</span>
+                <div class="product-note">Broadest certification claims of any pitcher — 232+ contaminants tested</div></td>
+            <td class="cert-yes">✓ Yes</td>
+            <td class="cert-yes">✓ Yes</td>
+            <td class="cert-yes">✓</td>
+            <td class="cert-yes">✓</td>
+            <td class="price">~$90</td>
+            <td class="avail">Available at major retailers</td>
+          </tr>
+          <tr>
+            <td><span class="product-name">LARQ Pitcher PureVis</span>
+                <div class="product-note">Built-in UV-C LED — auto-UV pitcher. No wand needed.</div></td>
+            <td class="cert-check">Verify</td>
+            <td class="cert-check">Verify</td>
+            <td class="cert-yes">✓</td>
+            <td class="cert-check">Verify</td>
+            <td class="price">~$130</td>
+            <td class="avail">Available at major retailers
+              <div class="verify-note">⚠ Verify NSF 53 and NSF 473 claims at nsf.org before purchase</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- MID -->
+    <div class="tier-block">
+      <div class="tier-header">
+        <span class="tier-badge tier-mid">Mid Tier</span>
+        <h3>~$70–$75</h3>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:30%">Product</th>
+            <th>NSF 53 Lead</th>
+            <th>NSF 473 PFAS</th>
+            <th>NSF 42</th>
+            <th>NSF 372</th>
+            <th>Price</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="product-name">Aquagear Pitcher</span>
+                <div class="product-note">Solid dual certification. Smaller brand, well regarded.</div></td>
+            <td class="cert-yes">✓ Yes</td>
+            <td class="cert-yes">✓ Yes</td>
+            <td class="cert-yes">✓</td>
+            <td class="cert-yes">✓</td>
+            <td class="price">~$70</td>
+            <td class="avail">Available at major retailers</td>
+          </tr>
+          <tr>
+            <td><span class="product-name">Epic Pure Pitcher</span>
+                <div class="product-note">Claims broad PFAS reduction — verify specific compounds covered.</div></td>
+            <td class="cert-yes">✓ Yes</td>
+            <td class="cert-yes">✓ Yes</td>
+            <td class="cert-yes">✓</td>
+            <td class="cert-check">Verify</td>
+            <td class="price">~$75</td>
+            <td class="avail">Available at major retailers
+              <div class="verify-note">⚠ Verify NSF 372 and PFAS compound coverage at nsf.org</div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- BUDGET -->
+    <div class="tier-block">
+      <div class="tier-header">
+        <span class="tier-badge tier-budget">Budget Tier</span>
+        <h3>~$35–$40 &nbsp;<span style="font-size:0.85rem; font-weight:400; color:var(--text-muted);">— Lead only. Not rated for PFAS.</span></h3>
+      </div>
+      <p style="font-size:0.9rem; color:#7a4d00; background:#fff8e1; border:1px solid #f0c040; border-radius:6px; padding:0.6rem 0.9rem; margin-bottom:0.9rem;">
+        These widely available pitchers are NSF/ANSI 53 certified for <strong>lead only</strong> — they do not remove PFAS. Appropriate only where lead is the sole concern and PFAS has not been detected.
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width:30%">Product</th>
+            <th>NSF 53 Lead</th>
+            <th>NSF 473 PFAS</th>
+            <th>NSF 42</th>
+            <th>NSF 372</th>
+            <th>Price</th>
+            <th>Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="product-name">Brita Longlast+</span>
+                <div class="product-note">Very widely available. Lead certified; does not address PFAS.</div></td>
+            <td class="cert-yes">✓ Yes</td>
+            <td class="cert-no">✗ No</td>
+            <td class="cert-yes">✓</td>
+            <td class="cert-yes">✓</td>
+            <td class="price">~$40</td>
+            <td class="avail">Available at major retailers</td>
+          </tr>
+          <tr>
+            <td><span class="product-name">PUR Plus</span>
+                <div class="product-note">High consumer recognition. Lead only — same PFAS limitation as Brita.</div></td>
+            <td class="cert-yes">✓ Yes</td>
+            <td class="cert-no">✗ No</td>
+            <td class="cert-yes">✓</td>
+            <td class="cert-yes">✓</td>
+            <td class="price">~$35</td>
+            <td class="avail">Available at major retailers</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="nsf-disclaimer">
+      <strong>Certification verification:</strong> NSF/ANSI certifications can change. Always verify the current certification status of any product at
+      <a href="https://www.nsf.org/certified-products" target="_blank" rel="noopener">nsf.org/certified-products</a>
+      before purchasing. Prices are approximate and reflect market conditions as of early 2026.
+    </div>
+
+  </div><!-- /content -->
+
+  <footer>
+    <p>&copy; TownWaterCheck.com &nbsp;|&nbsp; <a href="/">Municipal Water Reports</a> &nbsp;|&nbsp; <a href="/optimal-water-filter">Filter Guide</a></p>
+    <p style="margin-top:0.4rem; font-size:0.8rem;">Data sources: EPA, state and local public water system data sources. All conclusions represent our opinion.</p>
+  </footer>
+
+  <!-- Buying guide data + renderer -->
+  <script src="../buying-guide-data.js"></script>
+  <script>
+    (function() {
+      const LEVEL_COLORS = { strongly:'#1a6b35', recommend:'#7cb97c', reservations:'#ffc107' };
+      const LEVEL_LABELS = { strongly:'Strongly Recommended', recommend:'Recommended', reservations:'Recommended with Reservations' };
+      const LEVEL_TEXT   = { strongly:'#fff', recommend:'#fff', reservations:'#000' };
+
+      const p    = new URLSearchParams(window.location.search);
+      const muni = p.get('muni') || '';
+      const key  = p.get('scenario') || getScenario(p);
+      const data = (BUYING_GUIDE.pitcher || {})[key];
+      const lvl  = (SCENARIO_LEVELS[key] || {}).pitcher || 'recommend';
+
+      const muniEl = document.getElementById('guide-muni-label');
+      if (muni) muniEl.textContent = ' — ' + decodeURIComponent(muni);
+
+      // Color the panel header to reflect actual recommendation level
+      const hdr = document.querySelector('.guide-panel-header');
+      hdr.style.background = LEVEL_COLORS[lvl];
+      hdr.style.color      = LEVEL_TEXT[lvl];
+      hdr.innerHTML = '<strong>' + LEVEL_LABELS[lvl] + '</strong> — Pitcher Buying Guide'
+        + (muni ? ' <span class="muni-label">— ' + decodeURIComponent(muni) + '</span>' : '');
+
+      // Also color the panel border
+      document.getElementById('guide-panel').style.borderColor = LEVEL_COLORS[lvl];
+
+      const body = document.getElementById('guide-body');
+      if (!data) {
+        body.innerHTML = '<p class="guide-generic">No specific water data available. Browse the product tables below, or <a href="/">look up your municipality</a> for a personalized recommendation.</p>';
+        return;
+      }
+
+      const notesHtml = data.notes && data.notes.length
+        ? '<ul class="guide-notes">' + data.notes.map(n => `<li>${n}</li>`).join('') + '</ul>'
+        : '';
+
+      body.innerHTML = `
+        <div class="guide-headline">${data.headline}</div>
+        <div class="guide-search-box">
+          <div class="guide-search-label">What to search for</div>
+          <div class="guide-search-term">${data.search}</div>
+        </div>
+        <div class="guide-what">${data.what}</div>
+        <div class="guide-row">
+          <div class="guide-col">
+            <div class="guide-col-label">Certification to verify</div>
+            <div class="guide-col-val">${data.nsf}</div>
+          </div>
+          <div class="guide-col">
+            <div class="guide-col-label">Avoid</div>
+            <div class="guide-col-val guide-avoid">${data.avoid}</div>
+          </div>
+        </div>
+        ${notesHtml}`;
+    })();
+  </script>
+
+</body>
+</html>
